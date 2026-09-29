@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Tema (antes en tailwind.config.ts; Tailwind 4 se configura en CSS). */
+@theme {
+  --color-background: #08080a;
+  --color-foreground: #f8fafc;
+  --color-card: #111116;
+  --color-muted: #9ca3af;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-primary: #e11d48;
+  --color-secondary: #7c3aed;
+  --color-gold: #f59e0b;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-premium: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * Compatibilidad con los valores por defecto de Tailwind 3: en v4 el borde por
+ * defecto es currentColor y los botones no muestran cursor de mano.
+ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(225, 29, 72, 0.18), transparent 32rem),
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.18), transparent 34rem),
+    #08080a;
+  color: #f8fafc;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+select,
+textarea {
+  outline: none;
+}
+
+.container-page {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,383 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+// La URL de conexión se configura en prisma.config.ts (CLI) y en lib/prisma.ts (runtime).
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADVERTISER
+  ADMIN
+}
+
+enum ProfileStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum ModerationAction {
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ContactClickType {
+  WHATSAPP
+  PHONE
+  EMAIL
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum FeaturedStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum ImageModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String?
+  image        String?
+  emailVerified DateTime?
+  passwordHash String?
+  role         UserRole   @default(USER)
+  accounts     Account[]
+  sessions     Session[]
+  profiles     Profile[]
+  reviews      Review[]
+  favorites    Favorite[]
+  reports      Report[]
+  reviewReplies ReviewReply[]
+  moderationLogs ModerationLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String? @db.Text
+  access_token       String? @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String? @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Profile {
+  id              String          @id @default(cuid())
+  ownerId         String?
+  owner           User?           @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  slug            String          @unique
+  displayName     String
+  age             Int
+  title           String
+  description     String
+  status          ProfileStatus   @default(PENDING)
+
+  isVerified      Boolean         @default(false)
+  isFeatured      Boolean         @default(false)
+  ratingAverage   Float           @default(0)
+  reviewCount     Int             @default(0)
+
+  contactWhatsapp String?
+  contactPhone    String?
+  contactEmail    String?
+  publishedAt     DateTime?
+  lastActiveAt    DateTime?
+  rejectedReason  String?
+  moderationNotes String?
+
+  categoryId      String
+  category        Category        @relation(fields: [categoryId], references: [id])
+
+  locationId      String
+  location        Location        @relation(fields: [locationId], references: [id])
+
+  images          ProfileImage[]
+  reviews         Review[]
+  favorites       Favorite[]
+  reports         Report[]
+  views           ProfileView[]
+  contactClicks   ContactClick[]
+  featuredPlacements FeaturedPlacement[]
+  moderationLogs  ModerationLog[]
+
+  tags            String[]        @default([])
+
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([isVerified])
+  @@index([age])
+  @@index([createdAt])
+  @@index([categoryId, status])
+  @@index([locationId, status])
+}
+
+model ProfileImage {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  storagePath String?
+  url         String
+  alt         String?
+  order       Int      @default(0)
+  isPrimary   Boolean  @default(false)
+  moderationStatus ImageModerationStatus @default(PENDING)
+
+  createdAt   DateTime @default(now())
+
+  @@index([profileId])
+  @@index([moderationStatus])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  profiles    Profile[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Location {
+  id          String    @id @default(cuid())
+  country     String    @default("España")
+  city        String
+  zone        String
+  latitude    Float?
+  longitude   Float?
+
+  profiles    Profile[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([city])
+  @@index([zone])
+  @@unique([country, city, zone])
+}
+
+model Review {
+  id          String       @id @default(cuid())
+  profileId   String
+  profile     Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  authorId    String?
+  author      User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  ipHash      String?
+
+  rating      Int
+  title       String?
+  content     String
+  status      ReviewStatus @default(PENDING)
+
+  reply       ReviewReply?
+  reports     Report[]
+  moderationLogs ModerationLog[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([profileId])
+  @@index([status])
+  @@index([profileId, status])
+  @@index([createdAt])
+  @@index([authorId])
+  @@index([ipHash])
+}
+
+model ReviewReply {
+  id          String   @id @default(cuid())
+  reviewId    String   @unique
+  review      Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  profileOwnerId String?
+  profileOwner User?    @relation(fields: [profileOwnerId], references: [id], onDelete: SetNull)
+
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Favorite {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, profileId])
+  @@index([profileId])
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  profileId   String?
+  profile     Profile?     @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  reviewId    String?
+  review      Review?      @relation(fields: [reviewId], references: [id], onDelete: SetNull)
+
+  reporterId  String?
+  reporter    User?        @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+  ipHash      String?
+
+  reason      String
+  details     String?
+  status      ReportStatus @default(OPEN)
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  moderationLogs ModerationLog[]
+
+  @@index([status])
+  @@index([profileId])
+  @@index([reviewId])
+  @@index([reporterId])
+  @@index([ipHash])
+}
+
+model ProfileView {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  ipHash      String?
+  userAgent   String?
+
+  createdAt   DateTime @default(now())
+
+  @@index([profileId])
+  @@index([createdAt])
+}
+
+model ContactClick {
+  id          String           @id @default(cuid())
+  profileId   String
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  type        ContactClickType
+  ipHash      String?
+
+  createdAt   DateTime         @default(now())
+
+  @@index([profileId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model BoostPackage {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  days        Int
+  priceCents  Int
+
+  placements  FeaturedPlacement[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model FeaturedPlacement {
+  id          String         @id @default(cuid())
+  profileId   String
+  profile     Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  packageId   String?
+  package     BoostPackage?  @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  status      FeaturedStatus @default(ACTIVE)
+  startsAt    DateTime
+  endsAt      DateTime
+
+  createdAt   DateTime       @default(now())
+
+  @@index([profileId])
+  @@index([status])
+  @@index([startsAt, endsAt])
+}
+
+model ModerationLog {
+  id          String           @id @default(cuid())
+  profileId   String?
+  profile     Profile?         @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  reviewId    String?
+  review      Review?          @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reportId    String?
+  report      Report?          @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  action      String
+  adminId     String?
+  admin       User?            @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  reason      String?
+  createdAt   DateTime         @default(now())
+
+  @@index([profileId, createdAt])
+  @@index([reviewId, createdAt])
+  @@index([reportId, createdAt])
+  @@index([adminId])
+  @@index([action])
+}
