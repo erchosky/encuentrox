@@ -1,17 +1,19 @@
 # EncuentroX
 
-Directorio web **para mayores de 18 años** con moderación previa. Los anunciantes publican perfiles (fotos, zona aproximada, categoría y contacto), un equipo de administración los revisa antes de que sean públicos y los visitantes pueden buscarlos por ciudad, barrio y categoría, dejar reviews y reportar contenido.
+Un directorio web **para mayores de 18 años**: perfiles con fotos, zona aproximada, categoría y contacto; buscador por ciudad y barrio; reseñas y reportes. Los perfiles pasan por moderación antes de salir publicados.
 
-> Es un MVP funcional pensado para aprender y seguir desarrollando. Antes de usarlo con datos o usuarios reales revisa la sección [Límites conocidos](#límites-conocidos).
+La idea es tener el catálogo y la gestión en el mismo sitio, sin que cada anuncio nuevo salga directamente a lo loco.
+
+> Es un MVP funcional para aprender y seguir desarrollando. Si vas a meter usuarios o datos reales, lee primero [Límites conocidos](#límites-conocidos): quedan cosas por resolver antes de producción.
 
 ## Qué hace
 
 | Rol | Puede… |
 | --- | --- |
-| **Visitante** | Explorar la portada, buscar con filtros (`/buscar`), navegar por zonas (`/zonas`) y categorías (`/categorias`), ver fichas (`/perfil/...`), dejar reviews y reportar perfiles o reviews. |
+| **Visitante** | Explorar la portada, buscar con filtros (`/buscar`), navegar por zonas (`/zonas`) y categorías (`/categorias`), ver fichas (`/perfil/...`), dejar reseñas y reportar perfiles o reseñas. |
 | **Usuario** (`USER`) | Lo mismo, con sesión iniciada. |
-| **Anunciante** (`ADVERTISER`) | Publicar y editar sus perfiles con un asistente de 7 pasos (`/publicar`), subir fotos, ver sus métricas (visitas y clicks de contacto) y responder reviews desde `/dashboard`. |
-| **Administrador** (`ADMIN`) | Aprobar, rechazar (con motivo) o suspender perfiles, moderar reviews, marcar destacados y resolver reportes desde `/admin`. Todo queda registrado en un historial. |
+| **Anunciante** (`ADVERTISER`) | Publicar y editar sus perfiles con un asistente de 7 pasos (`/publicar`), subir fotos, ver sus métricas (visitas y clicks de contacto) y responder reseñas desde `/dashboard`. |
+| **Administrador** (`ADMIN`) | Aprobar, rechazar (con motivo) o suspender perfiles, moderar reseñas, marcar destacados y resolver reportes desde `/admin`. Todo queda registrado en un historial. |
 
 Reglas importantes:
 
@@ -32,7 +34,7 @@ Reglas importantes:
 | Imágenes | `next/image`; Supabase Storage opcional |
 | Tests | Test runner nativo de Node ejecutado con `tsx` |
 
-## Instalación paso a paso
+## Cómo arrancarlo paso a paso
 
 ### 1. Requisitos
 
@@ -46,7 +48,7 @@ Reglas importantes:
 ### 2. Descargar e instalar dependencias
 
 ```bash
-git clone <url-del-repositorio> encuentrox
+git clone https://github.com/erchosky/encuentrox.git encuentrox
 cd encuentrox
 nvm use        # opcional
 npm ci
@@ -75,7 +77,7 @@ npm run db:deploy
 
 ### 5. Cargar datos de ejemplo (opcional)
 
-El seed **borra todo el contenido de la base** y crea 65 perfiles, reviews, reportes y cuentas de prueba. Úsalo solo en una base local:
+El seed **borra todo el contenido de la base** y crea 65 perfiles, reseñas, reportes y cuentas de prueba. Úsalo solo en una base local:
 
 ```bash
 ALLOW_DESTRUCTIVE_SEED=true npm run db:seed
@@ -180,7 +182,7 @@ docs/                    Documentación histórica
 - Validación en servidor de todas las entradas con Zod y saneado de texto.
 - Roles revalidados contra la base en cada petición: el `proxy` solo es la primera barrera y cada página, API y Server Action vuelve a comprobar permisos.
 - Contraseñas con bcrypt; límite de intentos de login por cuenta y por IP que se reinicia al entrar correctamente.
-- Rate limiting en registro, publicación, reviews, reportes, subidas y métricas.
+- Rate limiting en registro, publicación, reseñas, reportes, subidas y métricas.
 - IPs guardadas solo como HMAC con clave (no reversibles).
 - Redirección tras login restringida a rutas internas.
 - Cabeceras CSP, `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy y HSTS en producción.
