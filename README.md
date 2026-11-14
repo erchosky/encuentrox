@@ -1,10 +1,12 @@
 # EncuentroX
 
-**EncuentroX** es un directorio web para mayores de 18 años: reúne perfiles con fotos, zona aproximada, categoría y contacto, además de búsqueda por ciudad y barrio, reseñas y reportes. Los perfiles pasan por moderación antes de publicarse.
+Directorio web para mayores de 18 años con perfiles, búsqueda por zonas, reseñas y moderación. Reúne el catálogo público y la gestión de anuncios en una misma aplicación.
 
-La idea es tener el catálogo y la gestión en el mismo sitio, sin que cada anuncio nuevo salga directamente a lo loco.
+Es un MVP en desarrollo. Antes de trabajar con personas o datos reales, revisa los [límites conocidos](#límites-conocidos) y la configuración de publicación.
 
-> Es un MVP funcional para aprender y seguir desarrollando. Si vas a meter usuarios o datos reales, lee primero [Límites conocidos](#límites-conocidos): quedan cosas por resolver antes de producción.
+[Qué hace](#qué-hace) · [Tecnologías](#tecnologías) · [Cómo arrancarlo paso a paso](#cómo-arrancarlo-paso-a-paso) · [Variables de entorno](#variables-de-entorno) · [Fotos con Supabase Storage (opcional)](#fotos-con-supabase-storage-opcional) · [Comandos disponibles](#comandos-disponibles)
+
+---
 
 ## Qué hace
 
@@ -128,7 +130,7 @@ Sin configurar Storage todo funciona: el asistente muestra una vista previa de l
 
 El servidor comprueba el tipo real de cada archivo por sus primeros bytes (JPG, PNG o WEBP), limita tamaño y número, decide el nombre del archivo y solo acepta en un perfil fotos subidas por su propio dueño.
 
-## Scripts
+## Comandos disponibles
 
 | Comando | Qué hace |
 | --- | --- |
