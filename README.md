@@ -1,6 +1,6 @@
 # EncuentroX
 
-Un directorio web **para mayores de 18 años**: perfiles con fotos, zona aproximada, categoría y contacto; buscador por ciudad y barrio; reseñas y reportes. Los perfiles pasan por moderación antes de salir publicados.
+**EncuentroX** es un directorio web para mayores de 18 años: reúne perfiles con fotos, zona aproximada, categoría y contacto, además de búsqueda por ciudad y barrio, reseñas y reportes. Los perfiles pasan por moderación antes de publicarse.
 
 La idea es tener el catálogo y la gestión en el mismo sitio, sin que cada anuncio nuevo salga directamente a lo loco.
 
