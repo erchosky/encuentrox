@@ -13,6 +13,10 @@ Es un MVP en desarrollo. Antes de trabajar con personas o datos reales, revisa l
 
 ---
 
+## Por dónde empezaría
+
+El flujo que mejor explica el proyecto es crear una ficha ficticia, entrar al panel de moderación y comprobar cómo aparece en el listado después de aprobarla. La configuración de base de datos y el uso de datos de ejemplo están explicados más abajo.
+
 ## Qué hace
 
 | Rol | Puede… |
