@@ -1,5 +1,10 @@
 # EncuentroX
 
+Este es un proyecto de directorio web para mayores de 18 años. La idea es reunir perfiles, búsquedas por zonas, reseñas y filtros en una misma web, con una parte para gestionar los anuncios y otra para moderarlos.
+
+Los perfiles tienen que pasar una revisión antes de aparecer públicamente. Sigue siendo un MVP y queda trabajo por hacer antes de utilizarlo con usuarios o datos reales.
+
+
 Directorio web para mayores de 18 años con perfiles, búsqueda por zonas, reseñas y moderación. Reúne el catálogo público y la gestión de anuncios en una misma aplicación.
 
 Es un MVP en desarrollo. Antes de trabajar con personas o datos reales, revisa los [límites conocidos](#límites-conocidos) y la configuración de publicación.
