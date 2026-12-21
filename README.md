@@ -213,4 +213,4 @@ docs/                    Documentación histórica
 
 ## Historial
 
-Los cambios están en [CHANGELOG.md](CHANGELOG.md). El informe del archivado original está en [docs/ARCHIVE_REPORT.md](docs/ARCHIVE_REPORT.md).
+Los cambios están en [CHANGELOG.md](CHANGELOG.md).
