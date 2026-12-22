@@ -9,7 +9,7 @@ export function ProfileSummary({ profile }: { profile: ProfileDetailData }) {
   const categorySearch = new URLSearchParams({ category: profile.categorySlug, sort: "recommended" });
 
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-5 md:p-6">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
       <div className="mb-4 flex flex-wrap gap-2">
         {profile.isVerified ? (
           <Badge variant="verified">
@@ -37,7 +37,7 @@ export function ProfileSummary({ profile }: { profile: ProfileDetailData }) {
         </p>
         <p className="flex items-center gap-2">
           <Star className="h-4 w-4 fill-gold text-gold" />
-          {formatRating(profile.rating)} · {profile.reviewsCount} reviews
+          {formatRating(profile.rating)} · {profile.reviewsCount} reseñas
         </p>
       </div>
 
@@ -54,7 +54,7 @@ export function ProfileSummary({ profile }: { profile: ProfileDetailData }) {
         </div>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold text-primary">
+      <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold text-secondary">
         <Link href={`/buscar?${zoneSearch}`}>Explorar {profile.neighborhood}</Link>
         <Link href={`/buscar?${categorySearch}`}>Ver categoría</Link>
       </div>

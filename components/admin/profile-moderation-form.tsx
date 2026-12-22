@@ -41,7 +41,7 @@ export function ProfileModerationForm({
         className="w-full rounded-2xl border border-border bg-white/[0.04] px-4 py-3 text-sm text-white"
       />
       {state.error ? (
-        <p role="alert" className="mt-2 text-sm text-primary">
+        <p role="alert" className="mt-2 text-sm text-secondary">
           {state.error}
         </p>
       ) : null}

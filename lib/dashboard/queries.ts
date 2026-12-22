@@ -79,7 +79,7 @@ export function buildRecommendations(profiles: OwnerProfile[], pendingRepliesByP
       ? "Completa tu galería en los perfiles con menos de 3 imágenes."
       : null,
     Object.values(pendingRepliesByProfile).some((count) => count > 0)
-      ? "Responde las reviews aprobadas pendientes para reforzar la confianza."
+      ? "Responde las reseñas aprobadas pendientes para reforzar la confianza."
       : null,
     profiles.some((profile) => profile.description.trim().length < 160)
       ? "Amplía las descripciones cortas para aparecer mejor en las búsquedas."

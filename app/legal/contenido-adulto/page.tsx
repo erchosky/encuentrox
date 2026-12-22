@@ -16,7 +16,7 @@ export default function AdultContentPage() {
         No se permiten direcciones exactas, datos sensibles innecesarios ni copy explícito fuera de las normas editoriales de la plataforma. Los perfiles se plantean como directorio +18 moderado con contacto seguro.
       </p>
       <p>
-        La plataforma puede rechazar publicaciones, suspender perfiles, retirar reviews o resolver reportes cuando detecte riesgo, fraude, incumplimiento editorial o falta de verificación suficiente.
+        La plataforma puede rechazar publicaciones, suspender perfiles, retirar reseñas o resolver reportes cuando detecte riesgo, fraude, incumplimiento editorial o falta de verificación suficiente.
       </p>
       <p>
         Este texto es un placeholder serio para desarrollo y demo. Antes de producción debe revisarse junto con términos, privacidad y protocolo de retirada de contenido.

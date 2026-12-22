@@ -20,7 +20,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  `img-src 'self' data: blob: https://images.unsplash.com${supabaseUrl ? ` ${supabaseUrl.origin}` : ""}`,
+  `img-src 'self' data: blob:${supabaseUrl ? ` ${supabaseUrl.origin}` : ""}`,
   "object-src 'none'",
   `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
@@ -32,10 +32,6 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com"
-      },
       ...(supabaseUrl
         ? [
             {

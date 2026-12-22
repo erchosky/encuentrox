@@ -71,7 +71,7 @@ export default async function NeighborhoodZonePage({ params }: NeighborhoodPageP
         <div className="mt-4">
           <Link
             href={`/buscar?city=${encodeURIComponent(cityName)}&neighborhood=${encodeURIComponent(neighborhoodName)}&sort=recommended`}
-            className="text-sm font-semibold text-primary"
+            className="text-sm font-semibold text-secondary"
           >
             Ver búsqueda completa en esta zona
           </Link>

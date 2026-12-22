@@ -90,7 +90,7 @@ export function RegisterForm() {
       </div>
 
       {error ? (
-        <div className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-primary">
+        <div className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-secondary">
           {error}
         </div>
       ) : null}
@@ -101,7 +101,7 @@ export function RegisterForm() {
 
       <p className="text-sm text-muted">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/login" className="font-semibold text-primary">
+        <Link href="/login" className="font-semibold text-secondary">
           Inicia sesión
         </Link>
       </p>

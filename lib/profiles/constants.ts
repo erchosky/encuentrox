@@ -14,8 +14,8 @@ export const PROFILE_CATEGORY_NAMES = PROFILE_CATEGORY_OPTIONS.map((category) =>
 ];
 
 export const DEFAULT_PROFILE_IMAGE_URLS = [
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&q=80",
-  "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80",
+  "/ejemplos/1.webp",
+  "/ejemplos/2.webp",
 ];
 
 export const PROFILE_IMAGE_LIMITS = {
@@ -36,6 +36,6 @@ export function isEditableProfileStatus(status: ProfileStatus) {
 }
 
 /** Imagen que se muestra si un perfil aún no tiene fotos aprobadas. */
-export const FALLBACK_PROFILE_IMAGE_URL = "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&q=80";
+export const FALLBACK_PROFILE_IMAGE_URL = "/ejemplos/3.webp";
 
 export const NEW_PROFILE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;

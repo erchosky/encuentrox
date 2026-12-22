@@ -82,7 +82,7 @@ export function ReportForm({
             placeholder="Descripción opcional"
             className="min-h-24"
           />
-          {error ? <p className="text-sm text-primary">{error}</p> : null}
+          {error ? <p className="text-sm text-secondary">{error}</p> : null}
           {success ? <p className="text-sm text-emerald-300">{success}</p> : null}
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={pending}>

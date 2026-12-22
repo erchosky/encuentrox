@@ -23,9 +23,9 @@ export function HomeProfileSection({
       <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="text-2xl font-black md:text-3xl">{title}</h2>
-          <p className="mt-1 text-sm text-white/60">{description}</p>
+          <p className="mt-1 text-sm text-muted">{description}</p>
         </div>
-        <Link href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+        <Link href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-secondary">
           Ver todas
           <ArrowRight className="h-4 w-4" />
         </Link>

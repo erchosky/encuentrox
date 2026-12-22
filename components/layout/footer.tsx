@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="font-bold">EncuentroX</p>
           <p className="mt-2 text-sm text-muted">
-            Marketplace +18 con perfiles visuales, reviews, filtros y moderación.
+            Marketplace +18 con perfiles, reseñas, filtros y moderación.
           </p>
         </div>
 

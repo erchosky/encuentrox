@@ -8,7 +8,7 @@ export default function DashboardLoading() {
         <div className="h-12 w-64 animate-pulse rounded-full bg-white/8" />
       </div>
 
-      <div className="grid gap-5 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-6">
         {Array.from({ length: 6 }).map((_, index) => (
           <Card key={index} className="h-32 animate-pulse" />
         ))}

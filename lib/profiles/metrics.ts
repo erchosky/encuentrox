@@ -3,7 +3,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { type ContactClickType, ReviewStatus } from "@/lib/generated/prisma/enums";
 import { getClientIp, hashClientValue } from "@/lib/security/client";
 
-/** Recalcula media y número de reviews aprobadas (dentro de la transacción de moderación). */
+/** Recalcula media y número de reseñas aprobadas (dentro de la transacción de moderación). */
 export async function recomputeProfileReviewMetrics(
   profileId: string,
   database: Prisma.TransactionClient | typeof prisma = prisma

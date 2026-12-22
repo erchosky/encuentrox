@@ -53,7 +53,7 @@ export function ReviewReplyForm({
         placeholder="Responder de forma profesional y breve"
         className="min-h-24"
       />
-      {error ? <p className="text-sm text-primary">{error}</p> : null}
+      {error ? <p className="text-sm text-secondary">{error}</p> : null}
       {success ? <p className="text-sm text-emerald-300">{success}</p> : null}
       <Button type="submit" size="sm" disabled={pending}>
         {pending ? "Guardando..." : initialValue ? "Actualizar respuesta" : "Responder review"}

@@ -64,7 +64,7 @@ export function ReviewForm({ profileId }: { profileId: string }) {
       ) : null}
 
       {submitError ? (
-        <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-primary">
+        <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-secondary">
           {submitError}
         </div>
       ) : null}
@@ -72,19 +72,19 @@ export function ReviewForm({ profileId }: { profileId: string }) {
       <div>
         <label className="mb-2 block text-sm text-muted">Puntuación</label>
         <Input type="number" min={1} max={5} {...register("rating")} />
-        {errors.rating ? <p className="mt-1 text-xs text-primary">{errors.rating.message}</p> : null}
+        {errors.rating ? <p className="mt-1 text-xs text-secondary">{errors.rating.message}</p> : null}
       </div>
 
       <div>
         <label className="mb-2 block text-sm text-muted">Título</label>
         <Input placeholder="Resumen breve" {...register("title")} />
-        {errors.title ? <p className="mt-1 text-xs text-primary">{errors.title.message}</p> : null}
+        {errors.title ? <p className="mt-1 text-xs text-secondary">{errors.title.message}</p> : null}
       </div>
 
       <div>
         <label className="mb-2 block text-sm text-muted">Comentario</label>
         <Textarea placeholder="Cuenta tu experiencia de forma respetuosa" {...register("content")} />
-        {errors.content ? <p className="mt-1 text-xs text-primary">{errors.content.message}</p> : null}
+        {errors.content ? <p className="mt-1 text-xs text-secondary">{errors.content.message}</p> : null}
       </div>
 
       <Button type="submit" disabled={pending}>

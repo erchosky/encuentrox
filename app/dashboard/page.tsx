@@ -19,9 +19,9 @@ export default async function DashboardPage() {
 
   const statCards = [
     { icon: Eye, label: "Visitas", value: stats.views },
-    { icon: MessageCircle, label: "Clicks WhatsApp", value: stats.whatsapp },
-    { icon: Phone, label: "Clicks llamada", value: stats.phone },
-    { icon: Mail, label: "Clicks email", value: stats.email },
+    { icon: MessageCircle, label: "Clics WhatsApp", value: stats.whatsapp },
+    { icon: Phone, label: "Clics llamada", value: stats.phone },
+    { icon: Mail, label: "Clics email", value: stats.email },
     { icon: MessageSquareReply, label: "Respuestas pendientes", value: stats.pendingReplies },
     { icon: Clock, label: "Pendientes de moderación", value: stats.pendingModeration },
   ];
@@ -41,10 +41,10 @@ export default async function DashboardPage() {
         </Button>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-6">
         {statCards.map(({ icon: Icon, label, value }) => (
           <Card key={label} className="p-5">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+            <div className="mb-4 text-secondary">
               <Icon />
             </div>
             <p className="text-sm text-muted">{label}</p>

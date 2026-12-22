@@ -25,7 +25,7 @@ export async function createPendingReview({
   });
 
   if (!profile || profile.status !== ProfileStatus.APPROVED) {
-    return { error: "El perfil no acepta reviews públicas", status: 404 as const };
+    return { error: "El perfil no acepta reseñas públicas", status: 404 as const };
   }
   if (authorId && profile.ownerId === authorId) {
     return { error: "No puedes dejar una review a tu propio perfil", status: 403 as const };
@@ -77,10 +77,10 @@ export async function replyToApprovedReview({
     return { error: "Review no encontrada", status: 404 as const };
   }
   if (review.profile.ownerId !== ownerId) {
-    return { error: "No puedes responder reviews de perfiles que no son tuyos", status: 403 as const };
+    return { error: "No puedes responder reseñas de perfiles que no son tuyos", status: 403 as const };
   }
   if (review.status !== ReviewStatus.APPROVED) {
-    return { error: "Solo puedes responder reviews aprobadas", status: 403 as const };
+    return { error: "Solo puedes responder reseñas aprobadas", status: 403 as const };
   }
 
   const content = sanitizeMultilineText(input.content);

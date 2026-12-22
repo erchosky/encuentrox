@@ -12,7 +12,7 @@ export default async function PublishPage() {
           Publicar perfil
         </h1>
         <p className="mt-3 text-muted">
-          Completa el formulario multi-step. El anuncio quedará pendiente de moderación antes de mostrarse públicamente.
+          Completa los siete pasos. El anuncio quedará pendiente de moderación antes de mostrarse públicamente.
         </p>
       </div>
 

@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         La plataforma puede almacenar datos técnicos básicos como IP hasheada, agente de usuario, eventos de visualización y clicks de contacto para seguridad, prevención de abuso y métricas internas.
       </p>
       <p>
-        Los reportes, reviews y respuestas quedan sujetos a moderación. El contenido retirado o rechazado puede conservarse temporalmente para auditoría interna, seguridad y trazabilidad editorial.
+        Los reportes, reseñas y respuestas quedan sujetos a moderación. El contenido retirado o rechazado puede conservarse temporalmente para auditoría interna, seguridad y trazabilidad editorial.
       </p>
       <p>
         Las variables sensibles, claves de autenticación y claves de storage deben mantenerse fuera del cliente y nunca compartirse públicamente. El entorno de desarrollo usa credenciales demo que no deben reutilizarse en producción.

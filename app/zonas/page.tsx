@@ -25,9 +25,9 @@ export default async function ZonesPage() {
             <div className="flex items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-bold">{zone.city}</h2>
-                <p className="mt-1 text-sm text-white/60">{zone.count} perfiles aprobados</p>
+                <p className="mt-1 text-sm text-muted">{zone.count} perfiles aprobados</p>
               </div>
-              <Link href={`/zonas/${slugify(zone.city)}`} className="text-sm font-semibold text-primary">
+              <Link href={`/zonas/${slugify(zone.city)}`} className="text-sm font-semibold text-secondary">
                 Ver ciudad
               </Link>
             </div>

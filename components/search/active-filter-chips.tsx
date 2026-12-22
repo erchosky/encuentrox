@@ -19,7 +19,7 @@ export function ActiveFilterChips({
     filters.minAge ? { key: "minAge", label: `Desde ${filters.minAge}` } : null,
     filters.maxAge ? { key: "maxAge", label: `Hasta ${filters.maxAge}` } : null,
     filters.verified ? { key: "verified", label: "Verificados" } : null,
-    filters.hasReviews ? { key: "hasReviews", label: "Con reviews" } : null,
+    filters.hasReviews ? { key: "hasReviews", label: "Con reseñas" } : null,
     filters.featured ? { key: "featured", label: "Destacados" } : null,
     filters.hasImages ? { key: "hasImages", label: "Con imágenes" } : null,
     filters.recentlyPublished ? { key: "recentlyPublished", label: "Publicados esta semana" } : null,
@@ -37,7 +37,7 @@ export function ActiveFilterChips({
           <X className="h-3.5 w-3.5" />
         </Link>
       ))}
-      <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-xs text-white/60">
+      <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-xs text-muted">
         {SEARCH_SORT_LABELS[filters.sort]}
       </span>
     </div>

@@ -7,7 +7,7 @@ export default function AccessDeniedPage() {
   return (
     <div className="container-page py-12">
       <Card className="mx-auto max-w-2xl p-8 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-primary/15 text-primary">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-primary/15 text-secondary">
           <ShieldAlert className="h-7 w-7" />
         </div>
         <p className="mt-6 text-sm text-muted">Permisos insuficientes</p>

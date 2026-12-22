@@ -65,7 +65,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
         ) : null}
         <div className="mt-4">
-          <Link href={`/buscar?category=${encodeURIComponent(slug)}&sort=recommended`} className="text-sm font-semibold text-primary">
+          <Link href={`/buscar?category=${encodeURIComponent(slug)}&sort=recommended`} className="text-sm font-semibold text-secondary">
             Ver búsqueda completa en esta categoría
           </Link>
         </div>

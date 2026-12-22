@@ -18,7 +18,7 @@ export function SimilarProfiles({
     <section className="space-y-4">
       <div>
         <h2 className="text-2xl font-black">{title}</h2>
-        <p className="mt-1 text-sm text-white/60">{description}</p>
+        <p className="mt-1 text-sm text-muted">{description}</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {profiles.map((profile) => (

@@ -2,20 +2,20 @@
 
 /* Tema (antes en tailwind.config.ts; Tailwind 4 se configura en CSS). */
 @theme {
-  --color-background: #08080a;
+  --color-background: #121113;
   --color-foreground: #f8fafc;
-  --color-card: #111116;
-  --color-muted: #9ca3af;
+  --color-card: #1b1a1d;
+  --color-muted: #b1aeb6;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-primary: #e11d48;
-  --color-secondary: #7c3aed;
+  --color-primary: #c8284d;
+  --color-secondary: #e2a7b4;
   --color-gold: #f59e0b;
 
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
-  --radius-3xl: 1.75rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.6rem;
+  --radius-3xl: 0.8rem;
 
-  --shadow-premium: 0 20px 70px rgba(0, 0, 0, 0.45);
+  --shadow-premium: none;
 }
 
 /*
@@ -51,10 +51,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(225, 29, 72, 0.18), transparent 32rem),
-    radial-gradient(circle at top right, rgba(124, 58, 237, 0.18), transparent 34rem),
-    #08080a;
+  background: var(--color-background);
   color: #f8fafc;
 }
 
@@ -63,10 +60,18 @@ a {
   text-decoration: none;
 }
 
-input,
-select,
-textarea {
-  outline: none;
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .container-page {

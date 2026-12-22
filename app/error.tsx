@@ -18,8 +18,8 @@ export default function GlobalErrorPage({ error, reset }: ErrorPageProps) {
 
   return (
     <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
-      <div className="max-w-lg rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 text-center shadow-premium">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/50">Error</p>
+      <div className="max-w-lg rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center shadow-premium">
+        <p className="text-xs font-semibold  text-white/50">Error</p>
         <h1 className="mt-3 text-3xl font-black md:text-4xl">Algo falló al cargar esta vista</h1>
         <p className="mt-3 text-sm text-white/65 md:text-base">
           Puedes reintentarlo o volver al inicio. Si el problema continúa, inténtalo más tarde.

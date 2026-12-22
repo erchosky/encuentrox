@@ -15,9 +15,9 @@ export function QuickLinksGroup({
   }>;
 }) {
   return (
-    <section className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
+    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
       <div className="mb-4 flex items-center gap-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/15 text-secondary">
           <Icon className="h-4 w-4" />
         </div>
         <h2 className="text-lg font-bold">{title}</h2>
@@ -53,7 +53,7 @@ export function QuickAction({
       href={href}
       className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold hover:bg-white/[0.07]"
     >
-      <Icon className="h-4 w-4 text-primary" />
+      <Icon className="h-4 w-4 text-secondary" />
       {label}
     </Link>
   );

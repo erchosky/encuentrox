@@ -18,18 +18,16 @@ export default async function HomePage() {
   return (
     <div>
       <section className="container-page py-10 md:py-16">
-        <div className="mx-auto max-w-6xl rounded-[2.5rem] border border-white/10 bg-[linear-gradient(135deg,rgba(225,29,72,0.16),rgba(15,23,42,0.88))] px-5 py-8 shadow-premium md:px-10 md:py-12">
-          <div className="text-center">
-            <Badge variant="featured">Directorio +18 moderado</Badge>
-            <h1 className="mx-auto mt-5 max-w-5xl text-4xl font-black tracking-tight md:text-7xl">
-              Descubre perfiles, bienestar, eventos y locales con filtros reales
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-white/70 md:text-base">
-              Solo perfiles aprobados, ubicación aproximada, reviews moderadas y navegación pensada para móvil.
-            </p>
-          </div>
+        <div>
+          <p className="font-medium text-secondary">Directorio moderado para mayores de 18</p>
+          <h1 className="mt-3 max-w-4xl text-balance text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">
+            Descubre perfiles, bienestar, eventos y locales con filtros reales
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-muted">
+            Solo perfiles aprobados, ubicación aproximada y reseñas moderadas.
+          </p>
 
-          <div className="mx-auto mt-8 max-w-5xl">
+          <div className="mt-9">
             <SearchBar
               categories={searchMetadata.categories}
               cities={searchMetadata.cities}
@@ -72,7 +70,7 @@ export default async function HomePage() {
 
         <div className="mt-4 flex flex-wrap gap-3">
           <QuickAction href="/buscar?verified=true" icon={ShieldCheck} label="Verificadas" />
-          <QuickAction href="/buscar?hasReviews=true&sort=reviews" icon={Star} label="Con reviews" />
+          <QuickAction href="/buscar?hasReviews=true&sort=reviews" icon={Star} label="Con reseñas" />
           <QuickAction href="/buscar?recentlyPublished=true&sort=recent" icon={Sparkles} label="Recientes" />
           <QuickAction href="/buscar?featured=true&sort=featured" icon={Sparkles} label="Destacadas" />
           <QuickAction href="/buscar?sort=rating" icon={Star} label="Mejor valoradas" />
@@ -87,7 +85,7 @@ export default async function HomePage() {
       />
       <HomeProfileSection
         title="Mejor valoradas"
-        description="Perfiles con mejor reputación pública según reviews aprobadas."
+        description="Perfiles con mejor reputación pública según reseñas aprobadas."
         href="/buscar?sort=rating"
         profiles={sections.bestRated}
       />
@@ -104,7 +102,7 @@ export default async function HomePage() {
         profiles={sections.verified}
       />
       <HomeProfileSection
-        title="Con reviews"
+        title="Con reseñas"
         description="Fichas con conversación pública y señales de confianza."
         href="/buscar?hasReviews=true&sort=reviews"
         profiles={sections.withReviews}

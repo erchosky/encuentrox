@@ -31,12 +31,12 @@ const PENDING_PROFILES = 10;
 const REJECTED_PROFILES = 5;
 
 const IMAGE_POOL = [
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&q=80",
-  "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80",
-  "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&q=80",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1200&q=80",
-  "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1200&q=80",
-  "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=1200&q=80",
+  "/ejemplos/1.webp",
+  "/ejemplos/2.webp",
+  "/ejemplos/3.webp",
+  "/ejemplos/4.webp",
+  "/ejemplos/5.webp",
+  "/ejemplos/6.webp",
 ];
 
 const CATEGORY_SEEDS = [
@@ -122,7 +122,7 @@ const DISPLAY_NAMES = [
   "Mia",
   "Elsa",
   "Sofía",
-  "Nina",
+  "Noa",
   "Aina",
   "Julia",
   "Marina",

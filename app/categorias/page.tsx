@@ -22,9 +22,9 @@ export default async function CategoriesPage() {
         {categories.map((category) => (
           <Card key={category.slug} className="p-5">
             <h2 className="text-xl font-bold">{category.name}</h2>
-            <p className="mt-1 text-sm text-white/60">{category.count} perfiles aprobados</p>
+            <p className="mt-1 text-sm text-muted">{category.count} perfiles aprobados</p>
             <div className="mt-4">
-              <Link href={`/categorias/${category.slug}`} className="text-sm font-semibold text-primary">
+              <Link href={`/categorias/${category.slug}`} className="text-sm font-semibold text-secondary">
                 Ver categoría
               </Link>
             </div>

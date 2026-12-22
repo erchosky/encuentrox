@@ -41,9 +41,9 @@ export function ImageManager({ state, validationError }: ImageManagerProps) {
           />
         </label>
         <div aria-live="polite">
-          {error ? <p className="mt-3 text-sm text-primary">{error}</p> : null}
+          {error ? <p className="mt-3 text-sm text-secondary">{error}</p> : null}
           {notice ? <p className="mt-3 text-sm text-amber-200">{notice}</p> : null}
-          {validationError ? <p className="mt-3 text-sm text-primary">{validationError}</p> : null}
+          {validationError ? <p className="mt-3 text-sm text-secondary">{validationError}</p> : null}
           {isUploading ? <p className="mt-3 text-sm text-muted">Subiendo imágenes...</p> : null}
         </div>
       </div>

@@ -24,7 +24,10 @@ const emailSchema = z
 // ─── Perfiles ────────────────────────────────────────────────────────────────
 
 export const profileImageSchema = z.object({
-  url: z.url({ protocol: /^https$/, error: "URL de imagen inválida" }),
+  // Fotos subidas (https) o las ilustraciones de ejemplo que vienen con la app.
+  url: z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/ejemplos\/[1-6]\.webp$/)], {
+    error: "URL de imagen inválida",
+  }),
   order: z.number().int().min(0),
   isPrimary: z.boolean(),
   storagePath: singleLineText.pipe(z.string().max(500)).optional(),

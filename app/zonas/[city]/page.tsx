@@ -70,7 +70,7 @@ export default async function CityZonePage({ params }: CityPageProps) {
           ))}
         </div>
         <div className="mt-4">
-          <Link href={`/buscar?city=${encodeURIComponent(cityName)}&sort=recommended`} className="text-sm font-semibold text-primary">
+          <Link href={`/buscar?city=${encodeURIComponent(cityName)}&sort=recommended`} className="text-sm font-semibold text-secondary">
             Ver búsqueda completa en {cityName}
           </Link>
         </div>

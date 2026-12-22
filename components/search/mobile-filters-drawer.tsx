@@ -35,7 +35,7 @@ export function MobileFiltersDrawer({
           <SlidersHorizontal className="h-4 w-4" />
           Filtros
         </span>
-        <span className="text-xs text-white/60">{resultsCount} resultados</span>
+        <span className="text-xs text-muted">{resultsCount} resultados</span>
       </Button>
 
       {isOpen ? (
@@ -44,7 +44,7 @@ export function MobileFiltersDrawer({
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold text-white">Filtros</p>
-                <p className="text-xs text-white/55">{resultsCount} resultados con la selección actual</p>
+                <p className="text-xs text-muted">{resultsCount} resultados con la selección actual</p>
               </div>
               <Button type="button" variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
                 <X className="h-4 w-4" />

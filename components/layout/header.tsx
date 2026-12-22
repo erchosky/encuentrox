@@ -40,7 +40,7 @@ export async function Header() {
               href="/dashboard"
               className="rounded-xl px-3 py-2 text-sm text-muted hover:bg-white/[0.05] hover:text-white transition"
             >
-              Dashboard
+              Mi panel
             </Link>
           ) : null}
           {isAdmin ? (
@@ -55,13 +55,13 @@ export async function Header() {
 
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-1.5 rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-muted sm:flex">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+            <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
             Solo +18
           </div>
           {!isLoggedIn ? (
             <>
               <Button asChild size="sm" variant="ghost" className="text-muted hover:text-white">
-                <Link href="/login">Login</Link>
+                <Link href="/login">Entrar</Link>
               </Button>
               <Button asChild size="sm">
                 <Link href="/publicar">Publicar anuncio</Link>
@@ -71,7 +71,7 @@ export async function Header() {
             <>
               {canAccessDashboard ? (
                 <Button asChild size="sm">
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href="/dashboard">Mi panel</Link>
                 </Button>
               ) : null}
               {isAdmin ? (

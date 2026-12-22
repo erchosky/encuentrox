@@ -17,7 +17,7 @@ function QueueCard({ title, empty, children }: { title: string; empty: string | 
 
 export function ReviewQueue({ reviews }: { reviews: AdminDashboardData["reviewQueue"] }) {
   return (
-    <QueueCard title="Reviews por moderar" empty={reviews.length === 0 ? "No hay reseñas pendientes." : null}>
+    <QueueCard title="Reseñas por moderar" empty={reviews.length === 0 ? "No hay reseñas pendientes." : null}>
       {reviews.map((review) => (
         <div key={review.id} className="rounded-2xl bg-white/[0.04] p-4">
           <p>

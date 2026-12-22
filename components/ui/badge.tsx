@@ -14,10 +14,10 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold",
-        variant === "default" && "bg-white/10 text-white",
-        variant === "verified" && "bg-emerald-500/15 text-emerald-300",
-        variant === "featured" && "bg-gold/15 text-gold",
+        "inline-flex items-center rounded-md px-2 py-1 text-xs font-semibold",
+        variant === "default" && "bg-[#2b292e] text-white",
+        variant === "verified" && "bg-[#173527] text-emerald-200",
+        variant === "featured" && "bg-[#3b2a0d] text-amber-200",
         variant === "muted" && "bg-white/[0.06] text-muted",
         className
       )}

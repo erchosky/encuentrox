@@ -101,7 +101,7 @@ export function mapProfileCard(
     contactClickCount: profile._count.contactClicks,
     hasImages: approvedImages > 0,
     hasReviews: profile.reviewCount > 0,
-    // En la tarjeta las reviews ya vienen filtradas a las respondidas; en la ficha
+    // En la tarjeta las reseñas ya vienen filtradas a las respondidas; en la ficha
     // vienen todas las aprobadas y hay que mirar si tienen respuesta.
     respondsToReviews: profile.reviews.some((review) => !("reply" in review) || review.reply !== null),
     galleryComplete: approvedImages >= 3,

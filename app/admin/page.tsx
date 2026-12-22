@@ -17,7 +17,7 @@ export default async function AdminPage() {
   const stats = [
     { label: "Pendientes", value: data.stats.pending },
     { label: "Aprobados", value: data.stats.approved },
-    { label: "Reviews por revisar", value: data.stats.pendingReviews },
+    { label: "Reseñas por revisar", value: data.stats.pendingReviews },
     { label: "Reportes abiertos", value: data.stats.openReports },
     { label: "Destacados activos", value: data.stats.featured },
   ];

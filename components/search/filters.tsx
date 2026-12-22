@@ -35,16 +35,16 @@ export function Filters({
   return (
     <form action="/buscar" className="space-y-5">
       <div className="flex items-center gap-2">
-        <SlidersHorizontal className="h-4 w-4 text-primary" />
+        <SlidersHorizontal className="h-4 w-4 text-secondary" />
         <span className="text-sm font-bold">Refinar búsqueda</span>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="filter-q" className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
+        <label htmlFor="filter-q" className="text-xs font-semibold  text-muted">
           Buscar
         </label>
         <div className="flex h-11 items-center gap-3 rounded-2xl border border-border bg-white/[0.04] px-4">
-          <Search className="h-4 w-4 shrink-0 text-primary" />
+          <Search className="h-4 w-4 shrink-0 text-secondary" />
           <input
             id="filter-q"
             name="q"
@@ -57,7 +57,7 @@ export function Filters({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <label htmlFor="filter-city" className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
+          <label htmlFor="filter-city" className="text-xs font-semibold  text-muted">
             Ciudad
           </label>
           <select
@@ -79,7 +79,7 @@ export function Filters({
         <div className="space-y-2">
           <label
             htmlFor="filter-neighborhood"
-            className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55"
+            className="text-xs font-semibold  text-muted"
           >
             Barrio o zona
           </label>
@@ -103,7 +103,7 @@ export function Filters({
       <div className="space-y-2">
         <label
           htmlFor="filter-category"
-          className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55"
+          className="text-xs font-semibold  text-muted"
         >
           Categoría
         </label>
@@ -129,7 +129,7 @@ export function Filters({
             <div className="space-y-2">
               <label
                 htmlFor="filter-min-age"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55"
+                className="text-xs font-semibold  text-muted"
               >
                 Edad mínima
               </label>
@@ -146,7 +146,7 @@ export function Filters({
             <div className="space-y-2">
               <label
                 htmlFor="filter-max-age"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55"
+                className="text-xs font-semibold  text-muted"
               >
                 Edad máxima
               </label>
@@ -178,7 +178,7 @@ export function Filters({
                 type="checkbox"
                 name="hasReviews"
                 value="true"
-                defaultChecked={(get(searchParams, "hasReviews") || get(searchParams, "reviews")) === "true"}
+                defaultChecked={(get(searchParams, "hasReviews") || get(searchParams, "reseñas")) === "true"}
                 className="accent-primary"
               />
               Solo con reseñas aprobadas
@@ -223,7 +223,7 @@ export function Filters({
       <div className="space-y-2">
         <label
           htmlFor="filter-sort"
-          className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55"
+          className="text-xs font-semibold  text-muted"
         >
           Orden
         </label>
@@ -236,7 +236,7 @@ export function Filters({
           <option value="recommended">Recomendados</option>
           <option value="recent">Más recientes</option>
           <option value="rating">Mejor valorados</option>
-          <option value="reviews">Más reviews</option>
+          <option value="reseñas">Más reseñas</option>
           <option value="featured">Priorizar destacados</option>
           <option value="views">Más vistos</option>
           <option value="contactClicks">Más contactos</option>

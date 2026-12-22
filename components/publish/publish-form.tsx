@@ -134,7 +134,7 @@ export function PublishForm({
       </nav>
 
       {submitError ? (
-        <div role="alert" className="mb-6 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-primary">
+        <div role="alert" className="mb-6 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-secondary">
           {submitError}
         </div>
       ) : null}
@@ -225,7 +225,7 @@ export function PublishForm({
               <span>Declaro que el anuncio es para mayores de 18 años y acepto que lo revise el equipo de moderación.</span>
             </label>
             {errors.acceptAdultPolicy ? (
-              <p role="alert" className="text-xs text-primary">
+              <p role="alert" className="text-xs text-secondary">
                 {errors.acceptAdultPolicy.message}
               </p>
             ) : null}

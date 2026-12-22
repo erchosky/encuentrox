@@ -38,7 +38,7 @@ export function OwnerProfileCard({ profile, pendingReplies }: { profile: OwnerPr
             {profile.reviewCount} reseñas aprobadas · {profile._count.images} imágenes
           </p>
           {pendingReplies > 0 ? (
-            <p className="mt-2 text-sm text-amber-200">{pendingReplies} reviews aprobadas esperando respuesta</p>
+            <p className="mt-2 text-sm text-amber-200">{pendingReplies} reseñas aprobadas esperando respuesta</p>
           ) : null}
           {lastReason ? <p className="mt-2 text-sm text-amber-200">Motivo de moderación: {lastReason}</p> : null}
         </div>
@@ -63,7 +63,7 @@ export function OwnerProfileCard({ profile, pendingReplies }: { profile: OwnerPr
 
       {profile.reviews.length > 0 ? (
         <div className="mt-4 rounded-2xl border border-border bg-white/[0.03] p-4">
-          <h3 className="font-semibold">Reviews aprobadas</h3>
+          <h3 className="font-semibold">Reseñas aprobadas</h3>
           <div className="mt-4 space-y-4">
             {profile.reviews.map((review) => (
               <div key={review.id} className="rounded-2xl border border-border bg-black/10 p-4">

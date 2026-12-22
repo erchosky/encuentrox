@@ -1,23 +1,44 @@
 # EncuentroX
 
+**Prototipo de directorio para mayores de 18, con búsqueda por zonas y moderación.**
+
+![Portada con el buscador por ciudad, barrio y categoría](docs/capturas/inicio.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 🚬 Sin terminar | Navegador, móvil y escritorio | Next.js, TypeScript, Prisma y PostgreSQL |
+
 Este es un proyecto de directorio web para mayores de 18 años. La idea es reunir perfiles, búsquedas por zonas, reseñas y filtros en una misma web, con una parte para gestionar los anuncios y otra para moderarlos.
 
 Los perfiles tienen que pasar una revisión antes de aparecer públicamente. Sigue siendo un MVP y queda trabajo por hacer antes de utilizarlo con usuarios o datos reales.
 
-
 Directorio web para mayores de 18 años con perfiles, búsqueda por zonas, reseñas y moderación. Reúne el catálogo público y la gestión de anuncios en una misma aplicación.
 
-Es un MVP en desarrollo. Antes de trabajar con personas o datos reales, revisa los [límites conocidos](#límites-conocidos) y la configuración de publicación.
+Es un MVP en desarrollo. Antes de trabajar con personas o datos reales, revisa los [límites conocidos](#límites) y la configuración de publicación.
 
-[Qué hace](#qué-hace) · [Tecnologías](#tecnologías) · [Cómo arrancarlo paso a paso](#cómo-arrancarlo-paso-a-paso) · [Variables de entorno](#variables-de-entorno) · [Fotos con Supabase Storage (opcional)](#fotos-con-supabase-storage-opcional) · [Comandos disponibles](#comandos-disponibles)
+[Así se ve](#así-se-ve) · [Qué puedes hacer](#qué-puedes-hacer) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo arrancarlo paso a paso](#cómo-arrancarlo-paso-a-paso) · [Variables de entorno](#variables-de-entorno) · [Fotos con Supabase Storage (opcional)](#fotos-con-supabase-storage-opcional) · [Comandos disponibles](#comandos-disponibles) · [Integración continua](#integración-continua)
 
----
+## Así se ve
 
-## Por dónde empezaría
+**Resultados**
 
-El flujo que mejor explica el proyecto es crear una ficha ficticia, entrar al panel de moderación y comprobar cómo aparece en el listado después de aprobarla. La configuración de base de datos y el uso de datos de ejemplo están explicados más abajo.
+![Fichas con filtros laterales](docs/capturas/buscar.webp)
 
-## Qué hace
+**Panel del anunciante**
+
+![Métricas y recomendaciones](docs/capturas/panel.webp)
+
+**Ciudades y barrios**
+
+![Navegación por zonas](docs/capturas/zonas.webp)
+
+**En el móvil**
+
+<img src="docs/capturas/movil.webp" alt="Resultados en un móvil" width="300">
+
+*Los perfiles son inventados y las imágenes son ilustraciones abstractas: no aparece ninguna persona real.*
+
+## Qué puedes hacer
 
 | Rol | Puede… |
 | --- | --- |
@@ -32,18 +53,9 @@ Reglas importantes:
 - Nunca se muestra una dirección exacta, solo ciudad y barrio.
 - Nadie puede registrarse como administrador desde la web.
 
-## Tecnologías
+## Por dónde empezaría
 
-| Área | Tecnología |
-| --- | --- |
-| Runtime | Node.js 24 LTS (mínimo 22.12) |
-| Framework | Next.js 16 (App Router), React 19, TypeScript estricto |
-| Estilos | Tailwind CSS 4 |
-| Formularios y validación | React Hook Form + Zod 4 (los mismos esquemas en cliente y servidor) |
-| Autenticación | NextAuth 4 con email y contraseña (sesiones JWT, contraseñas con bcrypt) |
-| Base de datos | PostgreSQL + Prisma 7 (driver adapter `pg`) |
-| Imágenes | `next/image`; Supabase Storage opcional |
-| Tests | Test runner nativo de Node ejecutado con `tsx` |
+El flujo que mejor explica el proyecto es crear una ficha ficticia, entrar al panel de moderación y comprobar cómo aparece en el listado después de aprobarla. La configuración de base de datos y el uso de datos de ejemplo están explicados más abajo.
 
 ## Cómo arrancarlo paso a paso
 
@@ -155,7 +167,24 @@ El servidor comprueba el tipo real de cada archivo por sus primeros bytes (JPG, 
 | `npm run db:seed` | Carga los datos de ejemplo (exige `ALLOW_DESTRUCTIVE_SEED=true`). |
 | `npm run db:studio` | Explorador visual de la base de datos. |
 
-## Estructura del proyecto
+## Integración continua
+
+`.github/workflows/ci.yml` ejecuta en cada push y pull request: instalación, lint, tipos, tests, migraciones y seed contra un PostgreSQL temporal, y build.
+
+## Con qué está hecho
+
+| Área | Tecnología |
+| --- | --- |
+| Runtime | Node.js 24 LTS (mínimo 22.12) |
+| Framework | Next.js 16 (App Router), React 19, TypeScript estricto |
+| Estilos | Tailwind CSS 4 |
+| Formularios y validación | React Hook Form + Zod 4 (los mismos esquemas en cliente y servidor) |
+| Autenticación | NextAuth 4 con email y contraseña (sesiones JWT, contraseñas con bcrypt) |
+| Base de datos | PostgreSQL + Prisma 7 (driver adapter `pg`) |
+| Imágenes | `next/image`; Supabase Storage opcional |
+| Tests | Test runner nativo de Node ejecutado con `tsx` |
+
+## Cómo está organizado
 
 ```text
 app/                     Rutas (App Router)
@@ -198,7 +227,7 @@ docs/                    Documentación histórica
 - Redirección tras login restringida a rutas internas.
 - Cabeceras CSP, `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy y HSTS en producción.
 
-## Límites conocidos
+## Límites
 
 - **No está listo para producción.** Los textos legales son de ejemplo y requieren revisión jurídica.
 - El rate limiting vive en memoria de cada proceso. Con varias instancias o serverless hace falta un almacén compartido (Redis, Upstash…).
@@ -206,10 +235,6 @@ docs/                    Documentación histórica
 - No hay verificación de email, recuperación de contraseña ni 2FA.
 - Las fotos subidas y descartadas sin guardar el perfil pueden quedar huérfanas en Storage.
 - La búsqueda de texto usa `contains`; con mucho volumen convendría búsqueda full-text.
-
-## Integración continua
-
-`.github/workflows/ci.yml` ejecuta en cada push y pull request: instalación, lint, tipos, tests, migraciones y seed contra un PostgreSQL temporal, y build.
 
 ## Historial
 
